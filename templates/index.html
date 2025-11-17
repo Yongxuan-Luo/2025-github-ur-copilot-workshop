@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Pomodoro Timer</h1>
+        
+        <!-- Timer Section -->
+        <div class="timer-section">
+            <!-- Circular Progress -->
+            <div class="circular-progress">
+                <svg class="progress-ring" width="300" height="300">
+                    <circle
+                        class="progress-ring-circle-bg"
+                        stroke="#e0e0e0"
+                        stroke-width="12"
+                        fill="transparent"
+                        r="140"
+                        cx="150"
+                        cy="150"
+                    />
+                    <circle
+                        class="progress-ring-circle"
+                        stroke="#4CAF50"
+                        stroke-width="12"
+                        fill="transparent"
+                        r="140"
+                        cx="150"
+                        cy="150"
+                        id="progressCircle"
+                    />
+                </svg>
+                <div class="timer-display">
+                    <div id="timerText" class="timer-text">25:00</div>
+                    <div id="statusText" class="status-text">Ready to start</div>
+                </div>
+            </div>
+            
+            <!-- Control Buttons -->
+            <div class="controls">
+                <button id="startBtn" class="btn btn-start">Start</button>
+                <button id="resetBtn" class="btn btn-reset">Reset</button>
+            </div>
+        </div>
+        
+        <!-- Progress Summary Section -->
+        <div class="progress-summary">
+            <h2>Progress Summary</h2>
+            <div class="summary-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Completed Sessions</div>
+                    <div id="completedCount" class="stat-value">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Total Focus Time</div>
+                    <div id="focusTime" class="stat-value">0 min</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='timer.js') }}"></script>
+</body>
+</html>
